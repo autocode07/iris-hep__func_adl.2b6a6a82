@@ -609,7 +609,8 @@ def _parse_source_for_lambda(
                 )
 
         def lambda_arg_list(lda: ast.Lambda) -> List[str]:
-            return [a.arg for a in lda.args.args]
+            """TODO: Implement this function"""
+            return [arg.arg for arg in lda.args.args]
 
         caller_arg_list = inspect.getfullargspec(ast_source).args
         good_lambdas = [
