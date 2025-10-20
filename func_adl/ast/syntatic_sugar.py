@@ -20,7 +20,7 @@ def resolve_syntatic_sugar(a: ast.AST) -> ast.AST:
         ast.AST: The resolved syntax
     """
 
-    class syntax_transformer(ast.NodeTransformer):
+    class syntax_transformer():
         def resolve_generator(
             self, lambda_body: ast.expr, generators: List[ast.comprehension], node: ast.AST
         ) -> ast.AST:
