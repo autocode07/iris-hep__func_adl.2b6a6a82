@@ -578,6 +578,9 @@ def remap_by_types(
             return None
 
         def process_method_callbacks(self, obj_type: type, node: ast.AST, call_method) -> ast.Call:
+            return node
+
+            assert isinstance(node, ast.Call)
             """Call any callbacks that the object has registered. This might change
             the ast.
 
@@ -595,9 +598,6 @@ def remap_by_types(
                     r_stream, node = attr(self.stream, node)
                     assert isinstance(node, ast.AST)
                     self._stream = r_stream
-
-            assert isinstance(node, ast.Call)
-            return node
 
         def process_method_call(self, node: ast.Call, obj_type: type) -> ast.AST:
             """Manage a call against a typed object.
