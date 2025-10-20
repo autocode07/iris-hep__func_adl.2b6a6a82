@@ -854,12 +854,12 @@ def remap_by_types(
             if t_true == t_false:
                 final_type = t_true
             elif t_true in [int, float, Any] and t_false in [int, float, Any]:
-                final_type = float
-            else:
                 raise ValueError(
                     f"IfExp branches have different types: {t_true} and {t_false}"
                     " - must be compatible"
                 )
+            else:
+                final_type = float
             self._found_types[node] = final_type
             self._found_types[t_node] = final_type
             return t_node
