@@ -22,7 +22,7 @@ def as_literal(p: Union[str, int, float, bool, None]) -> ast.Constant:
     return ast.Constant(value=p, kind=None)
 
 
-def as_ast(p_var: Any) -> ast.expr:
+def as_ast(p_var: Any) ->ast.expr:
     """Convert any python constant into an ast
 
     Args:
@@ -34,16 +34,23 @@ def as_ast(p_var: Any) -> ast.expr:
         the result will be an AST node of type ast.List.
 
     """
-    # If we are dealing with a string, we have to special case this.
-    if isinstance(p_var, str):
-        p_var = f"'{p_var}'"
-    a = ast.parse(str(p_var))
-
-    # Life out the thing inside the expression.
-    # assert isinstance(a.body[0], ast.Expr)
-    b = a.body[0]
-    assert isinstance(b, ast.Expr)
-    return b.value
+    # Handle basic literal types directly
+    if p_var is None or isinstance(p_var, (str, int, float, bool, complex, bytes)):
+        return as_literal(p_var)
+    
+    # For other types, convert to string representation and parse as AST
+    try:
+        # Get string representation of the object
+        str_repr = repr(p_var)
+        
+        # Parse the string as a Python expression
+        parsed = ast.parse(str_repr, mode='eval')
+        
+        # Return the body of the expression (which is the actual AST node we want)
+        return parsed.body
+    except (ValueError, SyntaxError) as e:
+        # If parsing fails, raise a more descriptive error
+        raise ValueError(f"Cannot convert {type(p_var)} to AST: {e}")
 
 
 def function_call(function_name: str, args: List[ast.expr]) -> ast.Call:
